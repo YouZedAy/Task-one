@@ -14,18 +14,61 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         enableEdgeToEdge()
         setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        var editText1 = ""
+        var editText2 = ""
+        binding.plusSum.setOnClickListener {
+            editText1 = binding.editTextNumber1.text.toString()
+            editText2 = binding.editTextNumber2.text.toString()
+            if (editText1 == "" || editText2 == ""){
+                binding.tvResult.text= "Not found number at editText"
+            }
+            else{
+                val result = editText1.toInt() + editText2.toInt()
+                binding.tvResult.text = result.toString()
+            }
+
         }
-        binding.btnChangeText.setOnClickListener {
-            binding.tvTextSalem.text = "Text pomenyalsya"
+        binding.minusSum.setOnClickListener {
+            editText1 = binding.editTextNumber1.text.toString()
+            editText2 = binding.editTextNumber2.text.toString()
+            if (editText1 == "" || editText2 == ""){
+                binding.tvResult.text= "Not found number at editText"
+            }
+            else{
+                val result = editText1.toInt() - editText2.toInt()
+                binding.tvResult.text = result.toString()
+            }
+
+        }
+        binding.multiplySum.setOnClickListener {
+            editText1 = binding.editTextNumber1.text.toString()
+            editText2 = binding.editTextNumber2.text.toString()
+            if (editText1 == "" || editText2 == ""){
+                binding.tvResult.text= "Not found number at editText"
+            }
+            else{
+                val result = editText1.toInt() * editText2.toInt()
+                binding.tvResult.text = result.toString()
+            }
+
+        }
+        binding.divideSum.setOnClickListener {
+            editText1 = binding.editTextNumber1.text.toString()
+            editText2 = binding.editTextNumber2.text.toString()
+            if (editText1 == "" || editText2 == ""){
+                binding.tvResult.text= "Not found number at editText"
+            }
+            else{
+                val result = editText1.toInt() / editText2.toInt()
+                binding.tvResult.text = result.toString()
+            }
+
         }
 
-
-
-
-
+        binding.allClear.setOnClickListener {
+            binding.editTextNumber1.text.clear()
+            binding.editTextNumber2.text.clear()
+            binding.tvResult.text = ""
+        }
     }
 }
